@@ -1,10 +1,12 @@
 # Odd Stitches
 
-[中文](README.zh-CN.md) · [Repository](https://github.com/holynova/odd-stitches) · [Gallery · pending HTTPS verification](https://odd-stitches.xiaosang.cc/)
+[中文](README.zh-CN.md) · [Repository](https://github.com/holynova/odd-stitches) · [Gallery](https://odd-stitches.xiaosang.cc/)
 
 A skeleton irons a melting clock. A ghost hangs the moon out to dry. Browse 125 AI-generated illustrations of embroidered patches, each with a visual joke and a line of stitched lettering.
 
 <img src="assets/screenshot.png" alt="Mobile gallery showing the first six patches" width="320">
+
+<img src="assets/qr.png" alt="Scan to open Odd Stitches" width="144">
 
 ## Explore the collection
 

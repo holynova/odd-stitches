@@ -1,10 +1,12 @@
 # 怪诞刺绣社
 
-[English](README.md) · [项目源码](https://github.com/holynova/odd-stitches) · [在线图鉴 · 待 HTTPS 验证](https://odd-stitches.xiaosang.cc/)
+[English](README.md) · [项目源码](https://github.com/holynova/odd-stitches) · [在线图鉴](https://odd-stitches.xiaosang.cc/)
 
 骷髅熨平融化的钟，幽灵把月亮晾在绳上。这里收录了 125 幅 AI 生成的刺绣章插画，每幅都有一个荒诞场景和一句英文绣字。
 
 <img src="assets/screenshot.png" alt="手机双列图鉴，显示熨平时间、洗月亮等六幅作品" width="320">
+
+<img src="assets/qr.png" alt="扫码打开怪诞刺绣社" width="144">
 
 ## 翻看图鉴
 
