@@ -10,7 +10,7 @@ left:'<path d="m15 5-7 7 7 7"/>',right:'<path d="m9 5 7 7-7 7"/>'}
 const icon=k=>'<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">'+icons[k]+'</svg>'
 document.querySelectorAll('[data-icon]').forEach(b=>b.insertAdjacentHTML('afterbegin',icon(b.dataset.icon)))
 const grid=$('#cards'),box=$('dialog'),art=$('#art'),more=$('#more'),search=$('#search')
-const first=[1,26,3,4,8,77,43,101,15,38,52,25]
+const first=[1,26,3,4,8,77]
 const ordered=[...first.map(i=>catalog[i-1]),...catalog.filter(d=>!first.includes(d.n)).reverse()]
 const num=d=>'#'+String(d.n).padStart(3,'0')
 const path=(v,s)=>'img/'+v[0]+'-'+s+'.webp'
@@ -151,7 +151,8 @@ function restoreArtwork(){
  const target=location.hash.match(/^#art-(\d+)-(\d+)$/)
  if(!target)return
  const d=catalog.find(item=>item.n===Number(target[1]))
- const k=Number(target[2])
+ // Archived unframed studies now resolve to the framed original.
+ const k=d?.n===1 && /^[1-5]$/.test(target[2]) ? 0 : Number(target[2])
  if(!d?.v[k])return
  if(cardBox.open)cardBox.close()
  if(!list.includes(d))$('#reset').click()

@@ -8,6 +8,8 @@ catalog=json.loads((out/'catalog.js').read_text().removeprefix('const catalog=')
 files=[(media/(key+'.png'),key) for item in catalog for key,label in item['v']]
 assert [item['n'] for item in catalog]==list(range(1,len(catalog)+1))
 assert len(set(key for path,key in files))==len(files)
+assert all(len(item['v'])==1 and item['v'][0][1]=='方形' for item in catalog)
+assert set(media.glob('*.png'))=={path for path,key in files}
 def make(pair):
  path,key=pair
  dst=media/(key+'.png')
