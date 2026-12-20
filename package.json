@@ -1,14 +1,15 @@
 {
   "private": true,
   "scripts": {
-    "build": "python3 build.py",
+    "build": "python3 build.py && node qr.mjs",
     "preview": "python3 -m http.server 4329 --bind 127.0.0.1 -d site",
     "deploy": "wrangler deploy"
   },
   "devDependencies": {
     "@fontsource/fraunces": "^5.3.2",
+    "qrcode": "1.5.4",
     "wrangler": "4.149.0"
   },
   "name": "odd-stitches",
-  "version": "1.0.0"
+  "version": "1.1.0"
 }

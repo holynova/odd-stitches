@@ -10,7 +10,7 @@ A skeleton irons a melting clock. A ghost hangs the moon out to dry. Browse 125 
 
 ## Explore the collection
 
-Search by number, Chinese title or English caption. Open #001 to compare its patch with five alternate styles. Swipe or use the arrow keys, tap to zoom, and download the PNG or share a card linking to the selected version. Favorites stay in this browser.
+Search by number, Chinese title or English caption. Open #001 to compare its patch with five alternate styles. Swipe or use the arrow keys, tap to zoom, and download the PNG or preview a share card. Save it as a PNG, copy the link or use system sharing on supported devices. The QR code opens the selected style. The gallery toolbar also offers a four-image card for the collection. Favorites stay in this browser.
 
 ## Run locally
 

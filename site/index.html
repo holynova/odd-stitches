@@ -19,12 +19,19 @@
 <main><div class="brand"><img src="thread.svg" alt=""><h1>Odd Stitches</h1><img src="thread.svg" alt=""></div>
 <div id="query" hidden><input id="search" type="search" placeholder="搜索中文标题、英文绣字或编号" aria-label="搜索作品"><button id="cancel">取消</button></div>
 <nav><div id="tabs"><button aria-pressed="true">全部 <small>125</small></button><button aria-pressed="false">按编号</button></div>
-<button id="density" aria-label="切换网格密度" data-icon="grid"></button></nav>
+<button id="shareGallery" data-icon="share">分享图鉴</button><button id="density" aria-label="切换网格密度" data-icon="grid"></button></nav>
 <div id="result" hidden><span></span><button id="reset">清除筛选 ×</button></div>
 <div id="cards"></div><button id="more">加载更多</button>
-<footer><span id="total"></span><a href="https://github.com/holynova/odd-stitches" target="_blank" rel="noopener">GitHub ↗</a><small>v1.0.0</small><button id="top">回到顶部 ↑</button></footer></main>
+<footer><span id="total"></span><a href="https://github.com/holynova/odd-stitches" target="_blank" rel="noopener">GitHub ↗</a><small>v1.1.0</small><button id="top">回到顶部 ↑</button></footer></main>
 <dialog aria-label="作品详情"><div class="panel">
 <div class="bar"><button id="back" data-icon="x" aria-label="关闭" autofocus></button><span id="pos"></span><button id="star" aria-label="收藏" data-icon="heart"></button><button id="share">分享卡</button><a href="img/efd048bcf3f862.png" id="save" data-icon="save" aria-label="下载原图" download>原图</a></div>
 <div id="art"></div><div id="status" role="status"></div>
 <div class="bar"><button id="prev" aria-label="上一张" data-icon="left"></button><div id="caption" aria-live="polite"></div><button id="next" aria-label="下一张" data-icon="right"></button></div>
-<div id="versions"></div></div></dialog></body></html>
+<div id="versions"></div></div></dialog>
+<dialog id="cardBox" aria-labelledby="cardTitle"><div class="sheet">
+<div class="bar"><strong id="cardTitle">分享卡片</strong><button id="dismiss" data-icon="x" aria-label="关闭分享卡"></button></div>
+<img id="preview" hidden alt="分享卡预览">
+<p id="notice" role="status" aria-live="polite"></p>
+<input id="link" readonly hidden aria-label="作品链接">
+<div class="actions"><button id="copy">复制链接</button><button id="download" disabled>保存 PNG</button><button id="send" hidden>系统分享</button></div>
+</div></dialog></body></html>
