@@ -1,0 +1,19 @@
+# 怪诞刺绣社
+
+[English](README.md) · [项目源码](https://github.com/holynova/odd-stitches) · [在线图鉴 · 待 HTTPS 验证](https://odd-stitches.xiaosang.cc/)
+
+骷髅熨平融化的钟，幽灵把月亮晾在绳上。这里收录了 125 幅 AI 生成的刺绣章插画，每幅都有一个荒诞场景和一句英文绣字。
+
+<img src="assets/screenshot.png" alt="手机双列图鉴，显示熨平时间、洗月亮等六幅作品" width="320">
+
+## 翻看图鉴
+
+按编号、中文标题或英文绣字搜索。打开第 001 号可对比刺绣版和五种画风。左右滑动或按方向键翻页，轻点放大针脚，还能下载 PNG 或生成带当前版本链接的分享卡。收藏保留在当前浏览器。
+
+## 本地运行
+
+直接打开 `site/index.html`，或准备 Python 3，运行 `pnpm run preview`，访问 http://127.0.0.1:4329 。生成分享卡需要 HTTP，本地文件模式提供作品链接。
+
+静态站自带 130 张高清 PNG。列表按需加载 320 或 544 像素 WebP，详情图解码后替换预览，点击下载才请求 PNG。生产站使用 Umami Cloud 统计访问。
+
+准备 Python 3.9 以上版本和 cwebp，依次运行 `pnpm install --frozen-lockfile` 和 `pnpm run build`，校验原图指纹并补齐缺少的 WebP。只发布 `site/` 目录。随站附带 Fraunces 字体及其[许可证](site/font-license.txt)。

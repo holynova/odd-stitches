@@ -1,0 +1,19 @@
+# Odd Stitches
+
+[中文](README.zh-CN.md) · [Repository](https://github.com/holynova/odd-stitches) · [Gallery · pending HTTPS verification](https://odd-stitches.xiaosang.cc/)
+
+A skeleton irons a melting clock. A ghost hangs the moon out to dry. Browse 125 AI-generated illustrations of embroidered patches, each with a visual joke and a line of stitched lettering.
+
+<img src="assets/screenshot.png" alt="Mobile gallery showing the first six patches" width="320">
+
+## Explore the collection
+
+Search by number, Chinese title or English caption. Open #001 to compare its patch with five alternate styles. Swipe or use the arrow keys, tap to zoom, and download the PNG or share a card linking to the selected version. Favorites stay in this browser.
+
+## Run locally
+
+Open `site/index.html` directly or run `pnpm run preview` with Python 3 and visit http://127.0.0.1:4329. Use HTTP for share cards. On file URLs the site offers a link instead.
+
+The static site includes 130 full-size PNGs. The grid requests 320 or 544 px WebP previews. A larger WebP replaces the preview after decoding. Only explicit downloads request the PNG. Production uses Umami Cloud.
+
+Run `pnpm install --frozen-lockfile` then `pnpm run build` with Python 3.9+ and cwebp available to check source fingerprints and rebuild missing WebPs. Deploy only `site/`. The bundled Fraunces font includes its [license](site/font-license.txt).
