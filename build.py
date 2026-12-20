@@ -6,7 +6,8 @@ media=out/'img'
 media.mkdir(parents=True,exist_ok=True)
 catalog=json.loads((out/'catalog.js').read_text().removeprefix('const catalog=').removesuffix(';'))
 files=[(media/(key+'.png'),key) for item in catalog for key,label in item['v']]
-assert len(catalog)==125 and len(set(key for path,key in files))==130
+assert [item['n'] for item in catalog]==list(range(1,len(catalog)+1))
+assert len(set(key for path,key in files))==len(files)
 def make(pair):
  path,key=pair
  dst=media/(key+'.png')
