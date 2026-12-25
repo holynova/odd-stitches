@@ -14,7 +14,7 @@ const first=[1,26,3,4,8,77]
 const seasonal=catalog.filter(d=>d.holiday)
 const holidays=[...new Set(seasonal.map(d=>d.group))]
 const ordered=[...seasonal,...first.map(i=>catalog[i-1]),...catalog.filter(d=>!d.holiday&&!first.includes(d.n)).reverse()]
-let holiday=''
+let holiday=seasonal.find(d=>location.hash==='#holiday-'+d.n)?.group||''
 for(const name of holidays){
  const b=document.createElement('button')
  b.textContent=name
@@ -29,7 +29,7 @@ const num=d=>'#'+String(d.n).padStart(3,'0')
 const path=(v,s)=>'img/'+v[0]+'-'+s+'.webp'
 let likes=new Set()
 try{likes=new Set(JSON.parse(localStorage.oddHearts||'[]'))}catch{}
-let list=[],tab=0,only=false,index=0,variant=0,version=0,timer,debounce
+let list=[],tab=holiday?1:0,only=false,index=0,variant=0,version=0,timer,debounce
 const pick=d=>d.v[0]
 function like(b,d){
  b.classList.toggle('liked',likes.has(d.n))
