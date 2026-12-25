@@ -11,7 +11,20 @@ const icon=k=>'<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="c
 document.querySelectorAll('[data-icon]').forEach(b=>b.insertAdjacentHTML('afterbegin',icon(b.dataset.icon)))
 const grid=$('#cards'),box=$('dialog'),art=$('#art'),more=$('#more'),search=$('#search')
 const first=[1,26,3,4,8,77]
-const ordered=[...first.map(i=>catalog[i-1]),...catalog.filter(d=>!first.includes(d.n)).reverse()]
+const seasonal=catalog.filter(d=>d.holiday)
+const holidays=[...new Set(seasonal.map(d=>d.group))]
+const ordered=[...seasonal,...first.map(i=>catalog[i-1]),...catalog.filter(d=>!d.holiday&&!first.includes(d.n)).reverse()]
+let holiday=''
+for(const name of holidays){
+ const b=document.createElement('button')
+ b.textContent=name
+ b.onclick=()=>{
+  holiday=holiday===name?'':name
+  tab=1
+  render()
+ }
+ $('#holidays').append(b)
+}
 const num=d=>'#'+String(d.n).padStart(3,'0')
 const path=(v,s)=>'img/'+v[0]+'-'+s+'.webp'
 let likes=new Set()
@@ -67,7 +80,14 @@ function append(){
 function render(){
  if(lazy)lazy.disconnect()
  const q=search.value.trim().toLowerCase()
- list=(tab?catalog:ordered).filter(d=>(!only||likes.has(d.n))&&(!q||(/^#?\d+$/.test(q)?d.n===Number(q.replace('#','')):[d.name,d.t,d.group].join(' ').toLowerCase().includes(q))))
+ if((holiday||location.hash.startsWith('#holiday-'))&&location.protocol!=='file:'){
+  const target=holiday?'#holiday-'+seasonal.find(d=>d.group===holiday).n:''
+  if(target!==location.hash)history.replaceState(null,'',location.pathname+location.search+target)
+ }
+ const source=[ordered,seasonal,catalog][tab]
+ for(const b of $('#holidays').children)b.setAttribute('aria-pressed',b.textContent===holiday)
+ $('#shareGallery').lastChild.textContent=holiday?'分享节日':'分享图鉴'
+ list=source.filter(d=>(!holiday||holiday===d.group)&&(!only||likes.has(d.n))&&(!q||(/^#?\d+$/.test(q)?d.n===Number(q.replace('#','')):[d.name,d.t,d.group,d.holiday?'节日':'',d.group==='元旦'?'新年 跨年':'',d.group==='春节'?'农历新年 过年 除夕':''].join(' ').toLowerCase().includes(q))))
  grid.replaceChildren()
  $('#result').hidden=!(q||only)
  $('#result span').textContent=(only?'我的收藏':'搜索结果')+(list.length?' · '+list.length+' 件':only&&!likes.size?' 还没有收藏，点作品旁的爱心即可保存':' 没有匹配的作品')
@@ -78,14 +98,14 @@ function render(){
  append()
  window.scrollTo(0,0)
 }
-$('#tabs').querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{if(tab!==i){tab=i;render()}})
+$('#tabs').querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{if(tab!==i||holiday){holiday='';tab=i;render()}})
 $('#favorites').onclick=()=>{only=!only;render()}
 $('#density').onclick=e=>{e.currentTarget.setAttribute('aria-pressed',grid.classList.toggle('tight'));render()}
 $('#random').onclick=()=>show(Math.floor(Math.random()*list.length))
 $('#find').onclick=()=>{if(!$('#query').hidden)return $('#cancel').click();$('#query').hidden=false;search.focus()}
 search.oninput=()=>{clearTimeout(debounce);debounce=setTimeout(render,120)}
 $('#cancel').onclick=()=>{clearTimeout(debounce);search.value='';$('#query').hidden=true;render()}
-$('#reset').onclick=()=>{tab=0;only=false;$('#cancel').click()}
+$('#reset').onclick=()=>{tab=0;holiday='';only=false;$('#cancel').click()}
 more.onclick=append
 $('#top').onclick=()=>window.scrollTo(0,0)
 function show(i,k){
@@ -102,7 +122,7 @@ function show(i,k){
  img.alt=d.t
  img.src=$('#fav'+d.n)?.closest('article').querySelector('img').currentSrc&&v===pick(d)?$('#fav'+d.n).closest('article').querySelector('img').currentSrc:thumb(v)
  art.replaceChildren(img)
- $('#pos').textContent=(index+1)+' / '+list.length
+ $('#pos').textContent=(index+1)+' / '+list.length+(d.holiday?' · '+d.group:'')
  $('#caption').innerHTML=d.name+'<small>'+num(d)+' · '+d.t+'</small>'
  $('#save').href='img/'+v[0]+'.png'
  $('#save').download=d.n+'-'+d.name+'-'+v[1]+'.png'
@@ -148,6 +168,16 @@ render()
 
 // A shared URL restores the exact artwork and rendering.
 function restoreArtwork(){
+ const group=seasonal.find(d=>location.hash==='#holiday-'+d.n)
+ if(group){
+  if(cardBox.open)cardBox.close()
+  if(box.open)box.close()
+  holiday=group.group
+  tab=1
+  only=false
+  $('#cancel').click()
+  return
+ }
  const target=location.hash.match(/^#art-(\d+)-(\d+)$/)
  if(!target)return
  const d=catalog.find(item=>item.n===Number(target[1]))
@@ -161,6 +191,13 @@ function restoreArtwork(){
 const cardBox=$('#cardBox'), preview=$('#preview'), notice=$('#notice')
 let currentCard
 function shareData(d,k){
+ if(!d&&holiday){
+  const id='holiday-'+seasonal.find(item=>item.group===holiday).n
+  const url='https://odd-stitches.xiaosang.cc/#'+id
+  return {id,url,qrUrl:url,scope:'holiday',brand:'Odd Stitches',title:holiday+' · 怪诞刺绣社',
+   description:'5 枚节日刺绣章 · 扫码翻看全组',
+   result:seasonal.filter(item=>item.group===holiday).slice(0,4).map(item=>path(pick(item),544))}
+ }
  const id=d?'art-'+d.n+'-'+k:'gallery'
  const url='https://odd-stitches.xiaosang.cc/'+(d?'#'+id:'')
  return {id,url,qrUrl:url,scope:d?'art':'gallery',brand:'Odd Stitches',
@@ -216,7 +253,7 @@ async function drawCard(data){
 }
 async function openCard(data){
  currentCard=data
- $('#cardTitle').textContent=data.scope==='art'?'分享作品':'分享图鉴'
+ $('#cardTitle').textContent=data.scope==='art'?'分享作品':data.scope==='holiday'?'分享节日':'分享图鉴'
  $('#link').value=data.url
  $('#link').hidden=$('#send').hidden=$('#download').disabled=preview.hidden=true
  notice.textContent='正在生成分享卡…'
